@@ -1,0 +1,155 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: Consolas, 'Courier New', monospace; color: #fff; user-select: none; }
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+#menu { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: linear-gradient(#3b6fb3, #1d3557 60%, #2a2017); }
+#menu h1 { margin: 0; font-size: 56px; letter-spacing: 3px; text-shadow: 4px 4px 0 #222; }
+#menu .sub { margin: -8px 0 10px; color: #cde; }
+#menu label { display: flex; gap: 10px; align-items: center; font-size: 16px; }
+#menu input, #menu select { font: inherit; padding: 6px 8px; background: #111; color: #fff; border: 2px solid #888; width: 220px; }
+#menu select { width: auto; }
+#menu input[type=checkbox], #menu input[type=range] { width: auto; padding: 0; }
+#menuBody.col { display: flex; flex-direction: column; gap: 10px; align-items: stretch; max-height: 76vh; overflow-y: auto; }
+#menuBody.box { background: #0009; padding: 18px 22px; min-width: 520px; }
+#menu .mtitle { font-size: 22px; font-weight: bold; text-align: center; margin-bottom: 4px; }
+#menu .row { display: flex; gap: 10px; }
+#menu .row button { flex: 1; min-width: 0; }
+#menu button:disabled { opacity: 0.5; cursor: default; background: #6b6b6b; }
+#menu button.small { font-size: 14px; padding: 4px 10px; }
+#menu .field { justify-content: space-between; }
+#menu .field input, #menu .field select { width: 300px; }
+.worldlist { display: flex; flex-direction: column; gap: 4px; min-height: 120px; max-height: 42vh; overflow-y: auto; background: #0006; padding: 6px; }
+.worldlist .world { padding: 8px 10px; border: 2px solid transparent; cursor: pointer; }
+.worldlist .world:hover { background: #fff1; }
+.worldlist .world.sel { border-color: #ddd; background: #fff2; }
+.worldlist .wname { font-size: 17px; }
+.worldlist .winfo { font-size: 12px; color: #aab; margin-top: 3px; }
+.worldlist .empty { color: #aab; padding: 20px; text-align: center; }
+#menu .cheats { border: 2px solid #777; padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+#menu .cheats legend { padding: 0 6px; font-weight: bold; }
+#menu .cheatlist { display: flex; flex-direction: column; gap: 4px; padding-left: 22px; }
+#menu .cheatlist label { font-size: 14px; }
+#menu .cheatlist .cmds { color: #9ab; font-size: 12px; margin-left: auto; padding-left: 16px; }
+#menu .cheatlist.off { opacity: 0.45; }
+#menu .cheatlist .subhead { font-weight: bold; margin-top: 6px; color: #dde; }
+#menu .cheatlist .row { margin-top: 4px; }
+button { font: inherit; font-size: 17px; padding: 9px 26px; background: #6b6b6b; color: #fff; border: 2px solid #000;
+  box-shadow: inset -2px -2px 0 #444, inset 2px 2px 0 #aaa; cursor: pointer; min-width: 260px; }
+button:hover { background: #7f8fb0; }
+#menu .help { max-width: 800px; text-align: center; font-size: 13px; line-height: 1.8; color: #dde; margin-top: 10px; }
+#menu code { background: #0006; padding: 1px 4px; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#hudc { position: absolute; inset: 0; width: 100%; height: 100%; }
+#hurt { position: absolute; inset: 0; background: radial-gradient(transparent 40%, #f00); opacity: 0; }
+#loading { position: absolute; left: 50%; top: 40%; transform: translateX(-50%); font-size: 22px; background: #000a; padding: 10px 20px; }
+#hint { position: absolute; left: 50%; top: 60%; transform: translateX(-50%); font-size: 16px; background: #0009; padding: 6px 14px; display: none; }
+#chat { position: absolute; left: 4px; bottom: 80px; width: 60vw; display: none; pointer-events: auto; font: inherit; font-size: 15px;
+  background: #000b; color: #fff; border: 1px solid #888; padding: 5px; outline: none; }
+
+#screen { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: #0008; pointer-events: auto; }
+#screen.dead { background: #700a; }
+.panel { background: #c6c6c6; color: #333; border: 3px solid #fff; border-right-color: #555; border-bottom-color: #555; padding: 10px 12px 12px; box-shadow: 0 0 0 2px #000; }
+.panel .title { font-weight: bold; margin-bottom: 8px; }
+.panel .title.big { font-size: 40px; color: #fff; text-shadow: 3px 3px 0 #000; text-align: center; }
+.panel .sub { font-size: 13px; margin: 6px 0 4px; }
+.panel.menu { display: flex; flex-direction: column; gap: 10px; align-items: stretch; background: #0009; color: #fff; border: none; box-shadow: none; padding: 20px; }
+.panel.menu label { display: flex; align-items: center; gap: 8px; }
+.panel.menu .title { color: #fff; text-align: center; }
+.deathp .sub { color: #fff; text-align: center; font-size: 16px; margin-bottom: 12px; }
+.grid9 { display: grid; grid-template-columns: repeat(9, 36px); gap: 0; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 36px); }
+.grid2 { display: grid; grid-template-columns: repeat(2, 36px); }
+.gap { height: 8px; }
+.islot { width: 36px; height: 36px; box-sizing: border-box; padding: 2px; background-color: #8b8b8b; border: 2px solid #373737;
+  border-right-color: #fff; border-bottom-color: #fff; background-repeat: no-repeat; background-origin: content-box; position: relative; }
+.islot:hover { background-color: #a8a8a8; }
+.islot.big { width: 44px; height: 44px; padding: 6px; }
+.islot .cnt { position: absolute; right: 1px; bottom: -1px; font-size: 13px; font-weight: bold; color: #fff; text-shadow: 1px 1px 0 #3f3f3f; }
+.islot .dur { position: absolute; left: 3px; bottom: 3px; height: 2px; box-shadow: 0 1px 0 #000; }
+.craftrow { display: flex; align-items: center; gap: 10px; }
+.arrow { font-size: 26px; color: #777; }
+.invtop { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 6px; }
+.armorcol { display: flex; flex-direction: column; }
+.stats { width: 120px; height: 120px; background: #222; color: #dfd; font-size: 12px; padding: 6px; box-sizing: border-box; }
+.furnace { display: flex; align-items: center; gap: 18px; margin: 6px 0 4px 40px; }
+.fcol { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.flame { width: 14px; background: linear-gradient(#ff0, #f60); }
+.prog { width: 44px; height: 16px; background: linear-gradient(90deg, #fff var(--p, 0%), #8b8b8b var(--p, 0%)); clip-path: polygon(0 30%, 70% 30%, 70% 0, 100% 50%, 70% 100%, 70% 70%, 0 70%); }
+.search { font: inherit; width: 100%; box-sizing: border-box; margin-bottom: 6px; padding: 4px; }
+.palette { display: grid; grid-template-columns: repeat(12, 36px); max-height: 38vh; overflow-y: auto; margin-bottom: 8px; }
+/* creative: the enchanted book icon opens a full-width list of every enchanted book */
+.islot.bookgroup { outline: 2px solid #b48cff; outline-offset: -3px; }
+.islot.bookgroup::after { content: '▾'; position: absolute; right: 1px; bottom: -3px; color: #e8d8ff; font-size: 13px; text-shadow: 1px 1px 0 #000; pointer-events: none; }
+.islot.bookgroup.open::after { content: '▴'; }
+.bookdrop { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 36px); background: #2a1f3a; border: 2px solid #b48cff; margin: 2px 0 4px; }
+.creabottom { display: flex; gap: 14px; align-items: center; }
+.islot.trash::after { content: '✕'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #a00; font-size: 20px; }
+.islot.offhand { margin-top: 8px; }
+.hint { font-size: 11px; margin-top: 6px; color: #555; }
+#cursor { position: fixed; display: none; pointer-events: none; background-color: transparent; border: none; z-index: 20; font-size: 13px; font-weight: bold;
+  color: #fff; text-shadow: 1px 1px 0 #333; text-align: right; line-height: 52px; }
+#tooltip { position: fixed; display: none; background: #100010ee; border: 2px solid #2a0a5a; padding: 4px 8px; font-size: 13px; color: #fff; z-index: 30; pointer-events: none; }
+#tooltip .t2 { color: #5f5; } #tooltip .t3 { color: #aaa; }
+#error { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; max-height: 40vh; overflow: auto; display: none; background: #600d; color: #fff; padding: 8px; font-size: 13px; white-space: pre-wrap; z-index: 50; }
+.keygrid { display: grid; grid-template-columns: auto 200px; gap: 6px 14px; align-items: center; }
+.keybtn { min-width: 0; padding: 5px 10px; font-size: 15px; }
+.keybtn.conflict { color: #f55; }
+.hint2 { font-size: 12px; color: #ccc; max-width: 420px; }
+
+/* recipe book */
+.rbook { margin-right: 10px; width: 216px; max-height: 80vh; display: flex; flex-direction: column; align-self: center; }
+.rbook .title { display: flex; justify-content: space-between; align-items: center; }
+.rbook .rbhide { font-size: 11px; padding: 1px 6px; }
+.rbbody { display: flex; flex-direction: column; min-height: 0; }
+.rbonly { font-size: 12px; margin-bottom: 6px; display: flex; align-items: center; }
+.rbgrid { display: grid; grid-template-columns: repeat(5, 36px); gap: 2px; overflow-y: auto; max-height: 60vh; padding-right: 4px; }
+.islot.rb { cursor: pointer; }
+.islot.rb.no { opacity: 0.45; background-color: #a06a6a; }
+
+/* enchantments: glint (a moving sheen masked to the icon's shape), tooltips, enchanting table, anvil */
+.islot.glint::after, #cursor.glint::after { content: ''; position: absolute; left: 2px; top: 2px; width: 32px; height: 32px; pointer-events: none;
+  background: linear-gradient(115deg, rgba(140,60,255,.25) 0%, rgba(140,60,255,.25) 38%, rgba(215,160,255,.85) 50%, rgba(140,60,255,.25) 62%, rgba(140,60,255,.25) 100%);
+  background-size: 300% 300%; animation: glint 3s linear infinite; mix-blend-mode: screen;
+  -webkit-mask-image: var(--iu); mask-image: var(--iu); -webkit-mask-position: var(--ip); mask-position: var(--ip);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.islot.big.glint::after { left: 6px; top: 6px; }
+@keyframes glint { from { background-position: 100% 100%; } to { background-position: 0% 0%; } }
+#tooltip .t4 { color: #f55; } #tooltip .t5 { color: #5ff; } #tooltip i { color: #ffd; }
+.enchrow { display: flex; gap: 14px; align-items: center; margin: 6px 0; }
+.enchopts { display: flex; flex-direction: column; gap: 3px; width: 250px; }
+.enchopt { height: 34px; background: #6b5a8a; border: 2px solid #2b2140; color: #e8dcff; cursor: pointer; position: relative; font-size: 12px; box-sizing: border-box; }
+.enchopt:hover { background: #8a76b0; }
+.enchopt.off { background: #4a4452; color: #8a8490; cursor: default; }
+.enchopt.empty { background: #4a4452; cursor: default; }
+.enchopt .elv { position: absolute; right: 6px; top: 2px; font-size: 15px; font-weight: bold; color: #80ff20; text-shadow: 1px 1px 0 #000; }
+.enchopt.off .elv { color: #4a7a2a; }
+.enchopt .eclue { position: absolute; left: 6px; top: 3px; font-style: italic; }
+.enchopt .elap { position: absolute; left: 6px; bottom: 2px; font-size: 10px; color: #7aa0ff; }
+.islot.lapis:not(.glint) { background-color: #8b8b9b; }
+.anvilname { margin-top: 4px; }
+.tradehead { font-weight: bold; margin-bottom: 3px; }
+.xpbar { height: 5px; background: #333; border: 1px solid #222; margin-bottom: 6px; width: 200px; }
+.xpbar > div { height: 100%; width: 0; background: #7fe03a; }
+.tradewrap { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px; }
+.tradelist { display: flex; flex-direction: column; gap: 2px; max-height: 270px; overflow-y: auto; padding-right: 4px; }
+.trow { display: flex; align-items: center; gap: 2px; padding: 1px; border: 2px solid transparent; background: #a0a0a0; cursor: pointer; }
+.trow:hover { background: #b8b8b8; }
+.trow.sel { border-color: #fff; }
+.trow.off { opacity: 0.55; }
+.trow .tarrow { width: 20px; text-align: center; color: #444; font-size: 16px; }
+.trow.off .tarrow { color: #d22; font-weight: bold; }
+.tradeside { display: flex; flex-direction: column; gap: 6px; max-width: 230px; }
+.anvilcost { min-height: 18px; font-weight: bold; text-shadow: 1px 1px 0 #000; margin: 4px 0; }
+.islot.blocked { opacity: 0.5; }
+/* Add-ons menu */
+.addonlist { display: flex; flex-direction: column; gap: 8px; max-width: 640px; }
+.addonlist .addon { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; background: rgba(0,0,0,0.35); border: 2px solid #555; cursor: pointer; }
+.addonlist .addon input { margin-top: 4px; transform: scale(1.3); }
+.addonlist .aname { font-weight: bold; font-size: 16px; margin-bottom: 4px; }
+.addonlist .adesc { font-size: 13px; line-height: 1.5; color: #ccd; }
+/* Controls: the keyboard and controller lists scroll inside the panel, Reset / Done stay visible below */
+.ctlscroll { max-height: 58vh; overflow-y: auto; padding-right: 8px; margin-bottom: 8px; }
+.ctlhead { font-weight: bold; font-size: 17px; margin: 10px 0 6px; }
+.ctlhead:first-child { margin-top: 0; }
+
